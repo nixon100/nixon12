@@ -1,0 +1,6 @@
+{
+  "name": "Maison Séraphine — Haute Couture Bridal & Evening",
+  "description": "Luxury bridal and evening haute couture fashion house featuring seasonal lookbooks, red carpet archive, trunk show calendar, and private penthouse salon appointments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

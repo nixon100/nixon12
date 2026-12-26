@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-grotesk: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Couture Editorial Maison Tokens (Archival Ivory, Obsidian, Champagne Gold) */
+  --color-maison-bg: #FAFAF8;
+  --color-maison-surface: #F3F2EE;
+  --color-maison-card: #FFFFFF;
+  --color-maison-ink: #141413;
+  --color-maison-soft: #4A4741;
+  --color-maison-muted: #66635C;
+  --color-maison-border: #E6E3DC;
+  --color-maison-gold: #9A7B4F;
+  --color-maison-gold-light: #C5B08B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAFAF8;
+    color: #141413;
+  }
+
+  body {
+    background-color: #FAFAF8;
+    color: #141413;
+    position: relative;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9A7B4F;
+    outline-offset: 2px;
+  }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Refined minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4CFC5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #141413;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Couture Editorial Typography Helpers */
+.maison-serif {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+.xiv-display-xl {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #141413;
+  text-wrap: balance;
+}
+
+.xiv-display-lg {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #141413;
+  text-wrap: balance;
+}
+
+.xiv-grotesk {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.xiv-count-sup {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9A7B4F;
+  vertical-align: super;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xiv-link-underline {
+  position: relative;
+}
+.xiv-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: #9A7B4F;
+  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.xiv-link-underline:hover::after,
+.xiv-link-underline[data-active="true"]::after {
+  width: 100%;
+}
+
+.drawer-backdrop {
+  background: rgba(20, 20, 19, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
