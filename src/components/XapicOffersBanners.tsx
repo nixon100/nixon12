@@ -113,7 +113,7 @@ export const XapicOffersBanners: React.FC<XapicOffersBannersProps> = ({
         aria-label="Seasonal Campaign Showcase"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className={`relative w-full h-[82dvh] min-h-[500px] sm:h-[100dvh] sm:min-h-[600px] overflow-hidden select-none transition-colors duration-700 ${
+        className={`relative w-full h-[100dvh] min-h-[580px] sm:min-h-[600px] overflow-hidden select-none transition-colors duration-700 ${
           isLightSlide ? 'bg-[#E9ECF0]' : 'bg-[#141413]'
         }`}
       >
