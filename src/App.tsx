@@ -1991,21 +1991,21 @@ export default function App() {
             aria-label="XAPIC 2026 Spring Summer Collection Banner"
             className="w-full bg-[#FFFFFF] border-t border-[#ECEAE4] overflow-hidden"
           >
-            <div className="relative w-full max-w-[1680px] mx-auto bg-[#FFFFFF]">
+            <div className="relative w-full aspect-[3/4] sm:aspect-[4/5] md:aspect-auto md:max-w-[1680px] mx-auto bg-[#FFFFFF] overflow-hidden">
               <img
                 src={xapicFooterCollageImg}
                 alt="XAPIC 2026 Spring Summer Editorial Collage"
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                className="w-full h-auto block select-none"
+                className="w-full h-full md:h-auto object-cover object-center md:object-contain block select-none"
               />
 
               {/* Centered XAPIC Brand Lockup & Interactive Shop Now CTA */}
-              <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center text-center bg-white/92 sm:bg-transparent px-4 py-2.5 sm:px-2 sm:py-0 shadow-xs sm:shadow-none">
-                <h2 className="font-sans font-bold tracking-[0.14em] uppercase text-[#0B0B0A] text-[clamp(18px,3.1vw,46px)] leading-none">
+              <div className="absolute left-1/2 top-[50.5%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center text-center px-3">
+                <h2 className="font-sans font-bold tracking-[0.16em] uppercase text-[#0B0B0A] text-[26px] sm:text-[32px] md:text-[clamp(24px,3.1vw,46px)] leading-none">
                   XAPIC
                 </h2>
-                <p className="mt-1 sm:mt-2.5 text-[clamp(10px,1.2vw,17px)] font-normal tracking-[0.04em] text-[#1C1B19] leading-snug whitespace-nowrap">
+                <p className="mt-2 sm:mt-2.5 text-[12.5px] sm:text-[14px] md:text-[clamp(12px,1.2vw,17px)] font-normal tracking-[0.04em] text-[#1C1B19] leading-snug whitespace-nowrap">
                   2026 Spring / Summer
                   <br />
                   XAPIC Collection
@@ -2016,7 +2016,7 @@ export default function App() {
                     resetAllFilters();
                     scrollToCatalog();
                   }}
-                  className="mt-2 sm:mt-3.5 px-4 sm:px-6 py-1 sm:py-1.5 border border-[#141413] bg-white hover:bg-[#141413] text-[#141413] hover:text-white text-[clamp(10px,1.05vw,14px)] font-medium tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
+                  className="mt-3 sm:mt-3.5 px-6 py-1.5 border border-[#141413] bg-white/95 hover:bg-[#141413] text-[#141413] hover:text-white text-[12px] sm:text-[13px] md:text-[clamp(11px,1.05vw,14px)] font-medium tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   shop now
                 </button>
