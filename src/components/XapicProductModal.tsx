@@ -162,30 +162,31 @@ export const XapicProductModal: React.FC<XapicProductModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#FAFAF8] text-[#141413] w-full h-full min-h-screen">
       {/* Couture Top Bar */}
       <header className="sticky top-0 z-40 w-full bg-[#FAFAF8]/95 backdrop-blur-md border-b border-[#E6E3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-[72px] grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 md:h-[72px] grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-[#4A4741] hover:text-[#141413] transition-colors cursor-pointer w-fit"
+            className="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-medium tracking-[0.06em] text-[#4A4741] hover:text-[#141413] transition-colors cursor-pointer w-fit whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4 stroke-[1.6]" />
-            <span>Back to Lookbook</span>
+            <ArrowLeft className="w-4 h-4 stroke-[1.6] shrink-0" />
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Back to Lookbook</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="maison-serif text-xl sm:text-2xl font-medium tracking-[0.2em] text-[#141413] cursor-pointer"
+            className="maison-serif text-lg sm:text-2xl font-medium tracking-[0.2em] text-[#141413] cursor-pointer whitespace-nowrap"
           >
             XAPIC
           </button>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
             {onOpenBag && (
               <button
                 type="button"
                 onClick={onOpenBag}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#141413] hover:bg-[#2C2B28] text-[#FAFAF8] text-xs font-medium tracking-[0.06em] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 bg-[#141413] hover:bg-[#2C2B28] text-[#FAFAF8] text-xs font-medium tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
                 aria-label="Open Bag"
               >
                 <ShoppingBag className="w-3.5 h-3.5 stroke-[1.6]" />
@@ -197,7 +198,7 @@ export const XapicProductModal: React.FC<XapicProductModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close product view"
-              className="w-9 h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4 stroke-[1.5]" />
             </button>
@@ -205,7 +206,7 @@ export const XapicProductModal: React.FC<XapicProductModalProps> = ({
         </div>
       </header>
 
-      <main className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-24">
+      <main className="max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-12 pt-5 sm:pt-8 pb-20 sm:pb-24">
         {/* Clean Unboxed Breadcrumb */}
         <div className="mb-6 text-xs text-[#66635C]">
           <button type="button" onClick={onClose} className="hover:text-[#141413] cursor-pointer">
@@ -261,12 +262,12 @@ export const XapicProductModal: React.FC<XapicProductModalProps> = ({
           </div>
 
           {/* Column 3: Contiguous Couture Purchase Dossier */}
-          <div className="border border-[#E6E3DC] bg-white px-7 pt-9 pb-8 relative">
+          <div className="border border-[#E6E3DC] bg-white px-5 py-6 sm:px-7 sm:pt-9 sm:pb-8 relative">
             <button
               type="button"
               onClick={() => onToggleWishlist(product.id)}
               aria-label={isWishlisted ? 'Saved in favourites' : 'Save to favourites'}
-              className={`absolute top-5 right-5 w-10 h-10 border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 border flex items-center justify-center transition-colors cursor-pointer ${
                 isWishlisted
                   ? 'bg-[#141413] border-[#141413] text-[#FAFAF8]'
                   : 'border-[#E6E3DC] bg-[#FAFAF8] text-[#141413] hover:border-[#141413]'
@@ -279,7 +280,7 @@ export const XapicProductModal: React.FC<XapicProductModalProps> = ({
               {product.genderLabel} · {product.gsm || 220} GSM
             </p>
 
-            <h1 className="maison-serif text-3xl sm:text-[34px] font-normal text-[#141413] leading-tight mb-3 pr-10">
+            <h1 className="maison-serif text-2xl sm:text-[34px] font-normal text-[#141413] leading-tight mb-3 pr-10">
               {product.title}
             </h1>
 

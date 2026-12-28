@@ -113,7 +113,7 @@ export const XapicOffersBanners: React.FC<XapicOffersBannersProps> = ({
         aria-label="Seasonal Campaign Showcase"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className={`relative w-full h-[100dvh] min-h-[600px] overflow-hidden select-none transition-colors duration-700 ${
+        className={`relative w-full h-[82dvh] min-h-[500px] sm:h-[100dvh] sm:min-h-[600px] overflow-hidden select-none transition-colors duration-700 ${
           isLightSlide ? 'bg-[#E9ECF0]' : 'bg-[#141413]'
         }`}
       >
@@ -177,7 +177,7 @@ export const XapicOffersBanners: React.FC<XapicOffersBannersProps> = ({
         <div
           role="tablist"
           aria-label="Campaign frames"
-          className="absolute bottom-7 left-5 sm:left-10 z-20 flex items-center gap-3 text-[10px] font-medium tracking-[0.22em] tabular-nums"
+          className="absolute bottom-5 sm:bottom-7 left-4 sm:left-10 z-20 flex items-center gap-1.5 sm:gap-3 text-[11px] sm:text-[10px] font-medium tracking-[0.22em] tabular-nums"
         >
           {campaignSlides.map((slide, idx) => {
             const isActive = idx === activeSlide;
@@ -193,17 +193,21 @@ export const XapicOffersBanners: React.FC<XapicOffersBannersProps> = ({
                   setIsPaused(true);
                   setActiveSlide(idx);
                 }}
-                className={`pb-0.5 border-b transition-colors cursor-pointer ${
-                  isLightSlide
-                    ? isActive
-                      ? 'text-[#141413] border-[#141413]'
-                      : 'text-[#141413]/45 border-transparent hover:text-[#141413]'
-                    : isActive
-                      ? 'text-white border-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
-                      : 'text-white/55 border-transparent hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
-                }`}
+                className={`min-h-[36px] sm:min-h-0 px-1.5 sm:px-0 flex items-center cursor-pointer`}
               >
-                0{idx + 1}
+                <span
+                  className={`pb-0.5 border-b transition-colors ${
+                    isLightSlide
+                      ? isActive
+                        ? 'text-[#141413] border-[#141413]'
+                        : 'text-[#141413]/45 border-transparent hover:text-[#141413]'
+                      : isActive
+                        ? 'text-white border-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
+                        : 'text-white/55 border-transparent hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]'
+                  }`}
+                >
+                  0{idx + 1}
+                </span>
               </button>
             );
           })}
@@ -217,14 +221,14 @@ export const XapicOffersBanners: React.FC<XapicOffersBannersProps> = ({
         id="editorialUtilityBar"
         className="w-full bg-[#FFFFFF] border-b border-[#ECEAE4]"
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-6 sm:gap-9 text-[11px] font-medium tracking-[0.18em] uppercase text-[#66635C]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+          <div className="flex items-center justify-between sm:justify-start gap-5 sm:gap-9 text-[11px] font-medium tracking-[0.18em] uppercase text-[#66635C]">
             {(['all', 'boys', 'girls'] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryPick(cat)}
-                className="py-1 text-[#141413] hover:text-[#E04F33] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="py-1.5 text-[#141413] hover:text-[#E04F33] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {cat === 'all' ? 'All Editions' : cat === 'boys' ? 'Boys' : 'Girls'}
               </button>

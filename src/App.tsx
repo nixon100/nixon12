@@ -6,7 +6,10 @@ import { PartnerHubApp } from './components/partner/PartnerHubApp';
 import { XapicProductModal } from './components/XapicProductModal';
 import { XapicOffersBanners } from './components/XapicOffersBanners';
 import { XapicTrendingEditorial } from './components/XapicTrendingEditorial';
+import { XapicYearEndOfferBanner } from './components/XapicYearEndOfferBanner';
+import { XapicFabricHighlight } from './components/XapicFabricHighlight';
 import { XapicAtelierLookbook } from './components/XapicAtelierLookbook';
+import { XapicEditorialFooter } from './components/XapicEditorialFooter';
 import { XapicBagCheckoutPage } from './components/XapicBagCheckoutPage';
 import { XapicClubModal } from './components/XapicClubModal';
 import { XapicPincodeModal } from './components/XapicPincodeModal';
@@ -648,10 +651,10 @@ export default function App() {
         onClick={() => openQuickView(item)}
         className="group flex flex-col cursor-pointer min-w-0"
       >
-        <div className="relative bg-[#F3F2EE] aspect-[3/4] overflow-hidden mb-4">
+        <div className="relative bg-[#F3F2EE] aspect-[3/4] overflow-hidden mb-2.5 sm:mb-4">
           {primaryFailed ? (
-            <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#EDEAE2]">
-              <span className="maison-serif text-xl tracking-[0.16em] text-[#141413]">
+            <div className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#EDEAE2]">
+              <span className="maison-serif text-lg sm:text-xl tracking-[0.16em] text-[#141413]">
                 XAPIC
               </span>
               <span className="text-xs text-[#66635C] mt-2 line-clamp-2">{item.title}</span>
@@ -675,18 +678,18 @@ export default function App() {
               toggleWishlist(item.id);
             }}
             aria-label={isFav ? 'Remove from favourites' : 'Save to favourites'}
-            className={`absolute top-3.5 right-3.5 w-9 h-9 backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer ${
+            className={`absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-8 h-8 sm:w-9 sm:h-9 backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer ${
               isFav
                 ? 'bg-[#141413] text-[#FAFAF8] opacity-100'
                 : 'bg-[#FAFAF8]/85 text-[#141413] hover:bg-[#FAFAF8] opacity-90 sm:opacity-0 sm:group-hover:opacity-100'
             }`}
           >
             <Heart
-              className={`w-4 h-4 stroke-[1.5] ${isFav ? 'fill-current' : ''}`}
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.5] ${isFav ? 'fill-current' : ''}`}
             />
           </button>
 
-          {/* Subtle Editorial Quick-Add Bar on Hover */}
+          {/* Subtle Editorial Quick-Add Bar on Desktop Hover */}
           <button
             type="button"
             onClick={(e) => {
@@ -695,41 +698,41 @@ export default function App() {
             }}
             aria-label={`Quick add ${item.title}`}
             title={`Quick add (${formatSize(item.sizes[0] || '4-5Y')})`}
-            className="absolute inset-x-3 bottom-3 h-10 bg-[#FAFAF8]/92 hover:bg-[#141413] text-[#141413] hover:text-[#FAFAF8] text-[11px] font-medium tracking-[0.08em] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-pointer"
+            className="hidden sm:flex absolute inset-x-3 bottom-3 h-10 bg-[#FAFAF8]/92 hover:bg-[#141413] text-[#141413] hover:text-[#FAFAF8] text-[11px] font-medium tracking-[0.08em] items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-pointer"
           >
             Quick Add · {formatSize(item.sizes[0] || '4-5Y')}
           </button>
         </div>
 
         {/* Clean Unboxed Metadata */}
-        <div className="flex items-center gap-2 text-xs text-[#66635C] mb-1 truncate">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#66635C] mb-1 overflow-hidden">
           <span className="truncate">{item.genderLabel}</span>
           {firstColor && (
             <>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1.5 shrink-0">
+              <span aria-hidden="true" className="shrink-0">·</span>
+              <span className="inline-flex items-center gap-1 sm:gap-1.5 shrink-0 min-w-0">
                 <span
-                  className="w-2.5 h-2.5 rounded-full border border-[#CFCAC0] inline-block"
+                  className="w-2.5 h-2.5 rounded-full border border-[#CFCAC0] inline-block shrink-0"
                   style={{ backgroundColor: firstColor.hex }}
                   title={firstColor.name}
                 />
-                <span className="truncate max-w-[90px]">{firstColor.name}</span>
+                <span className="truncate max-w-[68px] sm:max-w-[90px]">{firstColor.name}</span>
               </span>
             </>
           )}
           {extraColors && (
-            <span className="text-[11px] text-[#9A7B4F] tabular-nums shrink-0">
+            <span className="hidden sm:inline text-[11px] text-[#9A7B4F] tabular-nums shrink-0">
               {extraColors}
             </span>
           )}
         </div>
 
         {/* Serif Garment Title & Tabular Price */}
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="maison-serif text-lg sm:text-[21px] font-normal text-[#141413] leading-snug truncate group-hover:text-[#9A7B4F] transition-colors">
+        <div className="flex items-baseline justify-between gap-2 sm:gap-3">
+          <h3 className="maison-serif text-[16px] sm:text-[21px] font-normal text-[#141413] leading-snug truncate group-hover:text-[#9A7B4F] transition-colors">
             {item.title}
           </h3>
-          <span className="text-[13px] font-medium text-[#141413] whitespace-nowrap tabular-nums shrink-0">
+          <span className="text-[12px] sm:text-[13px] font-medium text-[#141413] whitespace-nowrap tabular-nums shrink-0">
             ₹{item.price.toLocaleString('en-IN')}
           </span>
         </div>
@@ -990,7 +993,7 @@ export default function App() {
             : 'bg-[#000000] text-white border-b border-white/10 shadow-[0_6px_28px_rgba(0,0,0,0.22)]'
         }`}
       >
-        <div className="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-[74px] flex items-center justify-between gap-6">
+        <div className="max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 h-15 sm:h-16 md:h-[74px] flex items-center justify-between gap-3 sm:gap-6">
           {/* Left: Wide-Tracked Luxury Serif Wordmark */}
           <button
             type="button"
@@ -1003,7 +1006,7 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             aria-label="Xapic Kids Store Home"
-            className={`maison-serif text-[20px] sm:text-[23px] font-normal tracking-[0.42em] uppercase whitespace-nowrap shrink-0 cursor-pointer text-white transition-opacity hover:opacity-85 ${
+            className={`maison-serif text-[19px] sm:text-[23px] font-normal tracking-[0.34em] sm:tracking-[0.42em] uppercase whitespace-nowrap shrink-0 cursor-pointer text-white transition-opacity hover:opacity-85 ${
               isOverlayHeader ? 'drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]' : ''
             }`}
           >
@@ -1356,7 +1359,7 @@ export default function App() {
       {storeView === 'home' && (
         <nav
           aria-label="Page sections"
-          className="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3.5"
+          className="hidden md:flex fixed right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3.5"
         >
           {(
             [
@@ -1634,14 +1637,26 @@ export default function App() {
             }}
           />
 
+          {/* MOODY BLURRED YEAR END SALE OFFER BANNER (Transformed Denim 2026 Kids Models) */}
+          <XapicYearEndOfferBanner
+            isCouponApplied={couponCode === 'DWL40'}
+            onClaimOffer={() => {
+              if (couponCode !== 'DWL40') {
+                applyCoupon('DWL40');
+              }
+              resetAllFilters();
+              scrollToCatalog();
+            }}
+          />
+
           {/* NEW THIS WEEK — Seasonal Preview Carousel */}
           <section
             id="newThisWeek"
-            className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 border-b border-[#E6E3DC]"
+            className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-24 border-b border-[#E6E3DC]"
           >
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] text-[#9A7B4F] mb-2.5">
+                <p className="text-[11px] sm:text-xs font-medium tracking-[0.14em] text-[#9A7B4F] mb-2">
                   Seasonal Preview
                   <span aria-hidden="true" className="mx-2 text-[#C8C3B8]">
                     ·
@@ -1651,7 +1666,7 @@ export default function App() {
                 <h2 className="xiv-display-lg">New This Week</h2>
               </div>
 
-              <div className="flex items-center gap-5">
+              <div className="flex items-center justify-between sm:justify-end gap-4 sm:gap-5">
                 <button
                   type="button"
                   onClick={() => {
@@ -1674,7 +1689,7 @@ export default function App() {
                         )
                       }
                       aria-label="Previous week items"
-                      className="w-9 h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-10 h-10 sm:w-9 sm:h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] inline-flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4 stroke-[1.6]" />
                     </button>
@@ -1684,7 +1699,7 @@ export default function App() {
                         setWeekOffset((prev) => (prev + 1) % activeProducts.length)
                       }
                       aria-label="Next week items"
-                      className="w-9 h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-10 h-10 sm:w-9 sm:h-9 border border-[#E6E3DC] hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAFAF8] inline-flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4 stroke-[1.6]" />
                     </button>
@@ -1693,7 +1708,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-7">
               {weekSlice.map((item) => renderCoutureProductCard(item))}
             </div>
           </section>
@@ -1701,11 +1716,11 @@ export default function App() {
           {/* XAPIC COLLECTIONS 2026 — Signature Couture Lookbook Grid */}
           <section
             id="catalogSection"
-            className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28"
+            className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-28"
           >
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#E6E3DC]">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-10 border-b border-[#E6E3DC]">
               <div className="max-w-2xl">
-                <p className="text-xs font-medium tracking-[0.14em] text-[#9A7B4F] mb-3">
+                <p className="text-[11px] sm:text-xs font-medium tracking-[0.14em] text-[#9A7B4F] mb-2.5 sm:mb-3">
                   The Collections
                   <span aria-hidden="true" className="mx-2 text-[#C8C3B8]">
                     ·
@@ -1715,19 +1730,19 @@ export default function App() {
                 <h2 className="xiv-display-lg">Xapic Collections 2026</h2>
               </div>
 
-              <p className="text-sm text-[#66635C] max-w-md leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[#66635C] max-w-md leading-relaxed">
                 Tailored from pure 220 GSM combed cotton. Filter by edition, size, silhouette, or
                 shade to inspect full garment details.
               </p>
             </div>
 
             {/* Editorial Filter & Sort Toolbar */}
-            <div className="py-6 flex flex-wrap items-center justify-between border-b border-[#E6E3DC] gap-4">
+            <div className="py-5 sm:py-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between border-b border-[#E6E3DC] gap-4">
               {/* Segmented Collection Edition Tabs */}
               <div
                 role="tablist"
                 aria-label="Filter by collection"
-                className="flex items-center gap-1 bg-[#F3F2EE] p-1"
+                className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 bg-[#F3F2EE] p-1"
               >
                 {(['all', 'boys', 'girls'] as const).map((cat) => {
                   const isActive = activeCategory === cat;
@@ -1741,7 +1756,7 @@ export default function App() {
                         setActiveCategory(cat);
                         setActiveSubcategory('all');
                       }}
-                      className={`px-4 py-2 text-xs font-medium tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 sm:px-4 py-2.5 sm:py-2 text-xs font-medium tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? 'bg-[#FFFFFF] text-[#141413] shadow-xs'
                           : 'text-[#66635C] hover:text-[#141413]'
@@ -1774,7 +1789,7 @@ export default function App() {
                   </button>
                 )}
 
-                <div className="flex items-center gap-3 text-xs border-l border-[#E6E3DC] pl-5">
+                <div className="flex items-center gap-3 text-xs border-l-0 pl-0 sm:border-l sm:border-[#E6E3DC] sm:pl-5">
                   <span className="text-[#66635C]">Sort</span>
                   <button
                     type="button"
@@ -1808,13 +1823,13 @@ export default function App() {
 
             {/* Expandable Atelier Filter Matrix */}
             {isFiltersOpen && (
-              <div className="py-7 border-b border-[#E6E3DC] grid grid-cols-1 md:grid-cols-3 gap-8 bg-[#F3F2EE]/45 px-5 sm:px-7">
+              <div className="py-6 sm:py-7 border-b border-[#E6E3DC] grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 bg-[#F3F2EE]/45 px-4 sm:px-7">
                 {/* Size Grid */}
                 <div>
                   <p className="text-xs font-medium tracking-[0.08em] text-[#141413] mb-3">
                     Size
                   </p>
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                     {['2-3Y', '4-5Y', '6-7Y', '8-9Y', '10-12Y'].map((sz) => {
                       const isActive = activeSize === sz;
                       return (
@@ -1822,7 +1837,7 @@ export default function App() {
                           key={sz}
                           type="button"
                           onClick={() => setActiveSize(isActive ? '' : sz)}
-                          className={`h-9 border text-xs font-medium transition-colors cursor-pointer tabular-nums ${
+                          className={`h-10 sm:h-9 border text-xs font-medium transition-colors cursor-pointer tabular-nums ${
                             isActive
                               ? 'border-[#141413] bg-[#141413] text-[#FAFAF8]'
                               : 'border-[#D8D4CA] bg-white text-[#141413] hover:border-[#141413]'
@@ -1920,7 +1935,7 @@ export default function App() {
               </div>
             ) : (
               <>
-                <div className="pt-12 grid grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-8 gap-y-12 sm:gap-y-14">
+                <div className="pt-8 sm:pt-12 grid grid-cols-2 lg:grid-cols-3 gap-x-3.5 sm:gap-x-8 gap-y-8 sm:gap-y-14">
                   {visibleCollections.map((item) => renderCoutureProductCard(item))}
                 </div>
 
@@ -1948,6 +1963,19 @@ export default function App() {
             )}
           </section>
 
+          {/* 2x2 MINIMALIST FABRIC HIGHLIGHT SPOTLIGHT (Below Product Listing) */}
+          <XapicFabricHighlight
+            onInspectProduct={() => {
+              const featured =
+                activeProducts.find((p) => p.id === 'g-ts-orange') ||
+                products.find((p) => p.id === 'g-ts-orange') ||
+                activeProducts[0];
+              if (featured) {
+                openQuickView(featured);
+              }
+            }}
+          />
+
           {/* Tiruppur Atelier Monograph */}
           <XapicAtelierLookbook
             onOpenClubModal={() => setIsClubModalOpen(true)}
@@ -1973,11 +2001,11 @@ export default function App() {
               />
 
               {/* Centered XAPIC Brand Lockup & Interactive Shop Now CTA */}
-              <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center text-center px-2">
-                <h2 className="font-sans font-bold tracking-[0.14em] uppercase text-[#0B0B0A] text-[clamp(16px,3.1vw,46px)] leading-none">
+              <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center text-center bg-white/92 sm:bg-transparent px-4 py-2.5 sm:px-2 sm:py-0 shadow-xs sm:shadow-none">
+                <h2 className="font-sans font-bold tracking-[0.14em] uppercase text-[#0B0B0A] text-[clamp(18px,3.1vw,46px)] leading-none">
                   XAPIC
                 </h2>
-                <p className="mt-1 sm:mt-2.5 text-[clamp(8.5px,1.2vw,17px)] font-normal tracking-[0.04em] text-[#1C1B19] leading-snug">
+                <p className="mt-1 sm:mt-2.5 text-[clamp(10px,1.2vw,17px)] font-normal tracking-[0.04em] text-[#1C1B19] leading-snug whitespace-nowrap">
                   2026 Spring / Summer
                   <br />
                   XAPIC Collection
@@ -1988,7 +2016,7 @@ export default function App() {
                     resetAllFilters();
                     scrollToCatalog();
                   }}
-                  className="mt-1.5 sm:mt-3.5 px-3 sm:px-6 py-0.5 sm:py-1.5 border border-[#141413] bg-white/90 hover:bg-[#141413] text-[#141413] hover:text-white text-[clamp(8px,1.05vw,14px)] font-medium tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
+                  className="mt-2 sm:mt-3.5 px-4 sm:px-6 py-1 sm:py-1.5 border border-[#141413] bg-white hover:bg-[#141413] text-[#141413] hover:text-white text-[clamp(10px,1.05vw,14px)] font-medium tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   shop now
                 </button>
@@ -1999,154 +2027,24 @@ export default function App() {
       )}
 
       {/* =====================================================================
-          3. OBSIDIAN COUTURE MAISON FOOTER
+          3. IMMERSIVE EDITORIAL PHOTOGRAPHIC FOOTER
           ===================================================================== */}
-      <footer className="bg-[#141413] text-[#E6E3DC] border-t border-white/10">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
-            {/* Brand Heritage */}
-            <div className="lg:col-span-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setStoreView('home');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="maison-serif text-2xl font-medium tracking-[0.2em] text-[#FAFAF8] inline-block mb-4 cursor-pointer"
-              >
-                XAPIC
-              </button>
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#A8A49B] max-w-sm">
-                Architectural 220 GSM pure combed-cotton essentials tailored directly at our
-                Tiruppur looms for effortless comfort, clean drape, and lasting wear.
-              </p>
-            </div>
-
-            {/* Collections */}
-            <div className="lg:col-span-2">
-              <h3 className="text-xs font-medium tracking-[0.1em] text-[#C5B08B] mb-4">
-                Collections
-              </h3>
-              <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#C9C5BC]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectEdit('all')}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    All Editions
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectEdit('boys')}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    Boys Collection
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectEdit('girls')}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    Girls Collection
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => scrollToTarget('approach')}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    The Tiruppur Atelier
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Client Services */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-medium tracking-[0.1em] text-[#C5B08B] mb-4">
-                Client Services
-              </h3>
-              <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#C9C5BC]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setIsClubModalOpen(true)}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    XAPIC Club 15% Off (DWL40)
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setIsPincodeModalOpen(true)}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer tabular-nums"
-                  >
-                    Delivery PIN ({userLocation.pincode})
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => openBagPage('bag')}
-                    className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-                  >
-                    Shopping Bag &amp; Favourites
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={handleAccessAdminPortal}
-                    className="text-[#FAFAF8] font-medium hover:text-[#C5B08B] transition-colors cursor-pointer"
-                  >
-                    Studio Admin
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Atelier Coordinates */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-medium tracking-[0.1em] text-[#C5B08B] mb-4">
-                Tiruppur Atelier
-              </h3>
-              <address className="not-italic space-y-2 text-xs sm:text-[13px] text-[#C9C5BC]">
-                <p>Kangeyam Road Looms</p>
-                <p className="tabular-nums">Tiruppur 641604, Tamil Nadu</p>
-                <p className="pt-1">
-                  <a
-                    href="mailto:support@xapickids.com"
-                    className="hover:text-[#FAFAF8] transition-colors"
-                  >
-                    support@xapickids.com
-                  </a>
-                </p>
-                <p className="text-[#A8A49B] text-xs pt-1">UPI · Cards · Cash on Delivery</p>
-              </address>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E8A80]">
-            <span>&copy; {new Date().getFullYear()} Xapic Kids Store — All rights reserved</span>
-            <button
-              type="button"
-              onClick={() =>
-                showToast('Privacy: Your bag and preferences stay encrypted in your browser.')
-              }
-              className="hover:text-[#FAFAF8] transition-colors cursor-pointer"
-            >
-              Privacy Policy
-            </button>
-          </div>
-        </div>
-      </footer>
+      <XapicEditorialFooter
+        pincode={userLocation.pincode}
+        onBackToTop={() => {
+          setStoreView('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onSelectEdit={(cat) => handleSelectEdit(cat)}
+        onScrollTo={(sectionId) => scrollToTarget(sectionId)}
+        onOpenClubModal={() => setIsClubModalOpen(true)}
+        onOpenPincodeModal={() => setIsPincodeModalOpen(true)}
+        onOpenBag={() => openBagPage('bag')}
+        onOpenAdmin={handleAccessAdminPortal}
+        onPrivacyClick={() =>
+          showToast('Privacy: Your bag and preferences stay encrypted in your browser.')
+        }
+      />
 
       {/* =====================================================================
           4. PRODUCT, CLUB, PINCODE & AUTH MODALS (100% Live Connections Intact)
@@ -2206,9 +2104,9 @@ export default function App() {
 
       {/* Refined Couture Toast */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-6 sm:right-6 z-50 flex justify-center sm:justify-end pointer-events-none">
           <div
-            className={`px-5 py-3.5 text-xs font-medium tracking-[0.03em] flex items-center gap-2.5 shadow-xl ${
+            className={`px-4 sm:px-5 py-3.5 text-xs font-medium tracking-[0.03em] flex items-center gap-2.5 shadow-xl max-w-full sm:max-w-md pointer-events-auto ${
               toast.isSuccess
                 ? 'bg-[#141413] text-[#FAFAF8] border border-[#9A7B4F]/40'
                 : 'bg-[#9F2B2B] text-[#FAFAF8]'

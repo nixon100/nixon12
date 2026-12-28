@@ -319,23 +319,23 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
       {/* =====================================================================
           1. EXACT ROMONA KEVEŽA "TRENDING" EDITORIAL HEADER LOCKUP
           ===================================================================== */}
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-8 pt-20 sm:pt-28 pb-12 text-center">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-8 pt-14 sm:pt-28 pb-10 sm:pb-12 text-center">
         {/* Kicker + Short Delicate Rule */}
-        <p className="text-[12px] sm:text-[13px] font-normal tracking-[0.32em] uppercase text-[#5E5B55]">
+        <p className="text-[11px] sm:text-[13px] font-normal tracking-[0.32em] uppercase text-[#5E5B55]">
           XAPIC
         </p>
-        <div className="w-36 sm:w-44 h-px bg-[#8A8A8A] mx-auto mt-3 mb-4" />
+        <div className="w-28 sm:w-44 h-px bg-[#8A8A8A] mx-auto mt-3 mb-4" />
 
         {/* Oversized Italic Serif TRENDING Title */}
-        <h2 className="maison-serif italic font-normal text-[48px] sm:text-[66px] md:text-[74px] tracking-[0.12em] uppercase text-[#141413] leading-none">
+        <h2 className="maison-serif italic font-normal text-[clamp(36px,11vw,74px)] tracking-[0.1em] sm:tracking-[0.12em] uppercase text-[#141413] leading-none">
           TRENDING
         </h2>
 
         {/* Wide Centered Hairline Rule */}
-        <div className="max-w-[780px] w-full h-px bg-[#8A8A8A] mx-auto mt-6 mb-9" />
+        <div className="max-w-[780px] w-full h-px bg-[#8A8A8A] mx-auto mt-5 sm:mt-6 mb-7 sm:mb-9" />
 
         {/* Italic Serif Sub-Heading */}
-        <h3 className="maison-serif italic font-normal text-[17px] sm:text-[21px] tracking-[0.14em] uppercase text-[#141413]">
+        <h3 className="maison-serif italic font-normal text-[15px] sm:text-[21px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#141413]">
           XAPIC COLLECTION IN FULL BLOOM
         </h3>
 
@@ -394,23 +394,23 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
           ===================================================================== */}
       <div
         id="editorialLookbookGallery"
-        className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-20 sm:pb-28"
+        className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-16 sm:pb-28"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 mb-10 border-b border-[#ECEAE4]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-7 mb-8 sm:mb-10 border-b border-[#ECEAE4]">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#9A7B4F] mb-2">
               Studio Archive · 2026
             </p>
-            <h3 className="maison-serif text-3xl sm:text-[40px] font-normal text-[#141413] leading-tight">
+            <h3 className="maison-serif text-[28px] sm:text-[40px] font-normal text-[#141413] leading-tight">
               The Lookbook Gallery
             </h3>
           </div>
 
-          {/* Unboxed Editorial Filter Tabs */}
+          {/* Unboxed Editorial Filter Tabs (Single Scrollable Row on Narrow Mobile) */}
           <div
             role="tablist"
             aria-label="Filter lookbook looks"
-            className="flex items-center flex-wrap gap-6 sm:gap-8 text-[11px] font-medium tracking-[0.18em] uppercase"
+            className="flex items-center flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-5 sm:gap-8 text-[11px] font-medium tracking-[0.16em] sm:tracking-[0.18em] uppercase pb-1 sm:pb-0 -mx-1 px-1"
           >
             {(
               [
@@ -445,7 +445,7 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
         </div>
 
         {/* 21-Look Museum Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10 sm:gap-y-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3.5 sm:gap-x-6 gap-y-8 sm:gap-y-12">
           {filteredLooks.map((look, index) => {
             const imgFailed = Boolean(failedLooks[look.id]);
             return (
@@ -522,7 +522,7 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-[1060px] bg-[#FFFFFF] text-[#141413] grid grid-cols-1 md:grid-cols-12 overflow-hidden shadow-2xl max-h-[90vh]"
+            className="relative w-full max-w-[1060px] bg-[#FFFFFF] text-[#141413] grid grid-cols-1 md:grid-cols-12 overflow-y-auto md:overflow-hidden shadow-2xl max-h-[92dvh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -530,18 +530,18 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label="Close lookbook preview"
-              className="absolute top-4 right-4 z-20 w-10 h-10 bg-[#000000] text-white hover:text-[#E04F33] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-10 h-10 bg-[#000000] text-white hover:text-[#E04F33] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4 stroke-[1.6]" />
             </button>
 
             {/* Left: Portrait Photography */}
-            <div className="md:col-span-7 bg-[#F5F4F0] relative flex items-center justify-center max-h-[55vh] md:max-h-[86vh] overflow-hidden">
+            <div className="md:col-span-7 bg-[#F5F4F0] relative flex items-center justify-center max-h-[46vh] md:max-h-[86vh] overflow-hidden">
               <img
                 src={activeLightboxLook.image}
                 alt={activeLightboxLook.title}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain max-h-[55vh] md:max-h-[86vh]"
+                className="w-full h-full object-contain max-h-[46vh] md:max-h-[86vh]"
               />
 
               {/* Prev / Next Arrows */}
@@ -570,26 +570,26 @@ export const XapicTrendingEditorial: React.FC<XapicTrendingEditorialProps> = ({
             </div>
 
             {/* Right: Editorial Details & Direct Live Catalog Link */}
-            <div className="md:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-[#FFFFFF]">
+            <div className="md:col-span-5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between bg-[#FFFFFF]">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#9A7B4F] tabular-nums">
+                <p className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#9A7B4F] tabular-nums">
                   XAPIC ARCHIVE · LOOK {activeLightboxLook.lookNumber} /{' '}
                   {String(filteredLooks.length).padStart(2, '0')}
                 </p>
 
-                <div className="w-16 h-px bg-[#141413]/25 my-5" />
+                <div className="w-16 h-px bg-[#141413]/25 my-4 sm:my-5" />
 
-                <h3 className="maison-serif italic text-3xl sm:text-[36px] font-normal text-[#141413] leading-tight">
+                <h3 className="maison-serif italic text-2xl sm:text-[36px] font-normal text-[#141413] leading-tight">
                   {activeLightboxLook.title}
                 </h3>
 
-                <p className="text-[13.5px] text-[#55524C] leading-relaxed mt-4">
+                <p className="text-[13px] sm:text-[13.5px] text-[#55524C] leading-relaxed mt-3 sm:mt-4">
                   {activeLightboxLook.subtitle}. Curated to inspire XAPIC&apos;s Tiruppur
                   220 GSM combed-cotton silhouettes designed for all-day comfort and movement.
                 </p>
               </div>
 
-              <div className="pt-8 mt-8 border-t border-[#ECEAE4] space-y-3">
+              <div className="pt-6 mt-6 sm:pt-8 sm:mt-8 border-t border-[#ECEAE4] space-y-3">
                 <button
                   type="button"
                   onClick={() => {

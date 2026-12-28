@@ -100,22 +100,22 @@ export const XapicBagCheckoutPage: React.FC<XapicBagCheckoutPageProps> = ({
      ========================================================================= */
   if (mode === 'bag') {
     return (
-      <main className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-12 py-12 pb-24 flex-1">
+      <main className="max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12 pb-20 sm:pb-24 flex-1">
         <button
           type="button"
           onClick={onBackToShop}
-          className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-[#66635C] hover:text-[#141413] mb-6 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-[#66635C] hover:text-[#141413] mb-5 sm:mb-6 cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-4 h-4 stroke-[1.6]" />
           <span>Continue Browsing</span>
         </button>
 
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6 mb-8 border-b border-[#E6E3DC]">
-          <h1 className="maison-serif text-4xl sm:text-5xl font-normal text-[#141413]">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-5 sm:pb-6 mb-7 sm:mb-8 border-b border-[#E6E3DC]">
+          <h1 className="maison-serif text-3xl sm:text-5xl font-normal text-[#141413]">
             {bagTab === 'bag' ? 'Shopping Bag' : 'Saved Favourites'}
           </h1>
 
-          <div className="flex items-center gap-1 bg-[#F3F2EE] p-1">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1 bg-[#F3F2EE] p-1">
             <button
               type="button"
               onClick={() => setBagTab('bag')}
@@ -245,23 +245,23 @@ export const XapicBagCheckoutPage: React.FC<XapicBagCheckoutPageProps> = ({
                           title={item.color || 'Selected shade'}
                         />
 
-                        <div className="flex flex-col border border-[#D8D4CA] w-7 bg-white">
+                        <div className="flex flex-col border border-[#D8D4CA] w-8 bg-white">
                           <button
                             type="button"
                             onClick={() => onChangeQuantity(idx, 1)}
                             aria-label="Increase quantity"
-                            className="h-6 border-b border-[#D8D4CA] flex items-center justify-center text-xs hover:bg-[#141413] hover:text-[#FAFAF8] cursor-pointer"
+                            className="h-8 sm:h-7 border-b border-[#D8D4CA] flex items-center justify-center text-xs hover:bg-[#141413] hover:text-[#FAFAF8] cursor-pointer"
                           >
                             +
                           </button>
-                          <span className="h-6 flex items-center justify-center text-xs font-medium tabular-nums">
+                          <span className="h-7 flex items-center justify-center text-xs font-medium tabular-nums">
                             {item.qty}
                           </span>
                           <button
                             type="button"
                             onClick={() => onChangeQuantity(idx, -1)}
                             aria-label="Decrease quantity"
-                            className="h-6 border-t border-[#D8D4CA] flex items-center justify-center text-xs hover:bg-[#141413] hover:text-[#FAFAF8] cursor-pointer"
+                            className="h-8 sm:h-7 border-t border-[#D8D4CA] flex items-center justify-center text-xs hover:bg-[#141413] hover:text-[#FAFAF8] cursor-pointer"
                           >
                             −
                           </button>
@@ -274,7 +274,7 @@ export const XapicBagCheckoutPage: React.FC<XapicBagCheckoutPageProps> = ({
             </section>
 
             {/* Right Sticky Order Summary Card */}
-            <aside className="lg:sticky lg:top-24 border border-[#E6E3DC] bg-white px-7 py-8 space-y-5">
+            <aside className="lg:sticky lg:top-24 border border-[#E6E3DC] bg-white px-5 py-6 sm:px-7 sm:py-8 space-y-5">
               <h2 className="maison-serif text-2xl font-normal text-[#141413]">Order Summary</h2>
 
               {/* Promo Code Input */}
@@ -395,9 +395,9 @@ export const XapicBagCheckoutPage: React.FC<XapicBagCheckoutPageProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
                 {favouriteProducts.map((p) => (
-                  <article key={p.id} className="flex flex-col">
+                  <article key={p.id} className="flex flex-col min-w-0">
                     <button
                       type="button"
                       onClick={() => onOpenProduct(p)}

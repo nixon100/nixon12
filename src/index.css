@@ -24,12 +24,14 @@
     font-family: var(--font-sans);
     background-color: #FAFAF8;
     color: #141413;
+    overflow-x: clip;
   }
 
   body {
     background-color: #FAFAF8;
     color: #141413;
     position: relative;
+    overflow-x: clip;
   }
 
   :focus-visible {
